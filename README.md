@@ -27,14 +27,11 @@ The production website is generated in `dist/`.
 
 ## Personalize before publishing
 
-Search in `src/App.jsx` for `EDIT THIS` and update:
-- Email address and social profile URLs.
-- Education dates and current status.
-- Project descriptions, GitHub URLs and live demo URLs.
-- UROP/research title and description.
-- Resume file path.
+Update the `profile`, `projects`, and `education` data in `src/App.jsx` with your own contact details and verified information. The project directory currently lists the public repositories on the GitHub profile and can be filtered by search or language.
 
-Place your PDF resume at `public/resume.pdf` to activate the Resume button.
+The contact form opens a prefilled email draft; the visitor must send it from their email app. The hero link currently lets visitors request a resume by email. When a PDF is ready, place it at `public/resume.pdf` and change that link in `src/App.jsx` to `/resume.pdf`.
+
+The page title, search/social preview metadata, and description are in `index.html`. Add an Open Graph image there if you create a portfolio preview graphic.
 
 ## Deploy to Vercel
 
@@ -47,4 +44,4 @@ No environment variables are required.
 
 ## Notes
 
-Project and profile links are intentionally easy to edit. Replace any placeholder links and verify all academic dates/details before publishing.
+Project and profile links are intentionally easy to edit. Verify academic details, project descriptions, and live demo URLs before publishing.

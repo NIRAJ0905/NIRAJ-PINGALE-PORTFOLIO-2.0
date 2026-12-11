@@ -1,51 +1,194 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { MotionConfig, motion } from 'framer-motion'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
+  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
   Code2, BrainCircuit, Globe2, Terminal, GraduationCap, FlaskConical,
-  Award, Send, ExternalLink, Download, Sparkles, Cpu, Layers3
+  Award, Send, ExternalLink, Sparkles, Cpu, Layers3
 } from 'lucide-react'
 
 const profile = {
   name: 'Niraj Pingale',
   role: 'Computer Science Student & Developer',
-  email: 'your.email@example.com', // EDIT THIS
-  github: 'https://github.com/NIRAJ0905', // EDIT THIS
-  linkedin: 'https://www.linkedin.com/', // EDIT THIS
+  email: 'nirajpingale005@gmail.com',
+  github: 'https://github.com/NIRAJ0905',
+  linkedin: 'https://www.linkedin.com/in/nirajpingale/',
 }
 
 const projects = [
   {
-    number: '01',
-    name: 'Dessert Storefront',
-    type: 'FRONTEND · COLLABORATION',
-    description: 'A dessert storefront experience focused on presenting products clearly and creating a smooth browsing journey. Built collaboratively with React.',
-    stack: ['React', 'JavaScript', 'CSS'],
-    github: 'https://github.com/NIRAJ0905/dessert-storefront', // EDIT THIS
-    demo: '',
-    visual: 'store',
+    name: 'NIRAJ-PINGALE-PORTFOLIO-2.0',
+    description: 'Niraj Pingale portfolio.',
+    language: 'JavaScript',
+    repo: 'NIRAJ-PINGALE-PORTFOLIO-2.0',
   },
   {
-    number: '02',
-    name: 'OOPS Banner App',
-    type: 'JAVA · OBJECT-ORIENTED DESIGN',
-    description: 'A Java console application developed iteratively to explore object-oriented programming, modular design, constructors, encapsulation and clean code structure.',
-    stack: ['Java', 'OOP', 'Git'],
-    github: 'https://github.com/NIRAJ0905/oops-banner-app', // EDIT THIS
-    demo: '',
-    visual: 'code',
+    name: 'SatarkCall',
+    description: 'Browser-based hackathon MVP for explainable scam-risk detection, local audio analysis, guardian alert demos, and simulated UPI protection.',
+    language: 'HTML',
+    repo: 'SatarkCall',
+    demo: 'https://satarkcall.vercel.app',
   },
   {
-    number: '03',
-    name: 'Research & UROP',
-    type: 'RESEARCH · EXPLORATION',
-    description: 'An undergraduate research experience. Add your research problem, methods, tools, outcomes and publication details here when ready.',
-    stack: ['Research', 'Problem Solving'],
-    github: '',
-    demo: '',
-    visual: 'research',
+    name: 'one-page-revision-skill',
+    description: 'Agent skill that turns study notes into structured single-page A4 revision sheets, with test examples, before/after comparison, and a live showcase page.',
+    language: 'HTML',
+    repo: 'one-page-revision-skill',
+    demo: 'https://one-page-revision-skill.vercel.app',
+  },
+  {
+    name: 'technova-2026-before-after-design',
+    description: 'A design comparison project with an unstyled page and a responsive redesign using identical copy.',
+    language: 'HTML',
+    repo: 'technova-2026-before-after-design',
+    demo: 'https://samepage-newdesign.vercel.app',
+  },
+  {
+    name: 'job-clipper',
+    description: 'Chrome extension for saving job listings and managing applications with a Kanban board, deadline reminders, job search, editing, and CSV export.',
+    language: 'JavaScript',
+    repo: 'job-clipper',
+  },
+  {
+    name: 'style-spy',
+    description: 'Chrome extension to inspect website colours and typography.',
+    language: 'JavaScript',
+    repo: 'style-spy',
+  },
+  {
+    name: 'AI-ML-Interactive-Learning-Hub',
+    description: 'Interactive AI and machine learning learning platform with a responsive dashboard, model explorer, quizzes, progress tracking, and visual simulations.',
+    language: 'HTML',
+    repo: 'AI-ML-Interactive-Learning-Hub',
+    demo: 'https://aimlproject-delta.vercel.app/',
+  },
+  {
+    name: 'Auto-rally',
+    description: 'Offline-friendly arcade racing game: drive an auto-rickshaw, collect coins, dodge hazards, use turbo boosts, and finish three laps.',
+    language: 'JavaScript',
+    repo: 'Auto-rally',
+    demo: 'https://autorally-five.vercel.app',
+  },
+  {
+    name: 'bill-book',
+    description: 'Billing application to manage products, generate customer bills, calculate totals, and maintain billing history.',
+    language: 'JavaScript',
+    repo: 'bill-book',
+    demo: 'https://bill-book-dusky.vercel.app',
+  },
+  {
+    name: 'scribbly-notes',
+    description: 'Offline handwritten notebook with lined, plain, and grid paper, natural word variation, line-safe pagination, and PNG/PDF export.',
+    language: 'JavaScript',
+    repo: 'scribbly-notes',
+    demo: 'https://scribbly-notes-eta.vercel.app',
+  },
+  {
+    name: 'Professional-resume-builder',
+    description: 'A professional offline resume builder built with HTML, CSS, and vanilla JavaScript.',
+    language: 'JavaScript',
+    repo: 'Professional-resume-builder',
+    demo: 'https://professional-resume-builder-lime.vercel.app',
+  },
+  {
+    name: 'hospital-management-system',
+    description: 'Hospital Management System GUI using Python Tkinter — APP Semester 3 project.',
+    language: 'Python',
+    repo: 'hospital-management-system',
+  },
+  {
+    name: 'Step_semester_3',
+    description: 'Step assignments.',
+    language: 'Other',
+    repo: 'Step_semester_3',
+  },
+  {
+    name: 'Chennai-Weather',
+    description: 'Chennai weather application using HTML, CSS, JavaScript, and React.',
+    language: 'JavaScript',
+    repo: 'Chennai-Weather',
+    demo: 'https://chennai-weather.vercel.app',
+  },
+  {
+    name: 'dessert-storefront',
+    description: 'A configurable, themeable dessert storefront built with React, Node.js, and Firebase.',
+    language: 'JavaScript',
+    repo: 'dessert-storefront',
+    demo: 'https://dessert-storefront.vercel.app',
+  },
+  {
+    name: 'qr-studio',
+    description: 'Responsive QR code generator and designer built with React.',
+    language: 'JavaScript',
+    repo: 'qr-studio',
+    demo: 'https://qr-studio-gold-mu.vercel.app',
+  },
+  {
+    name: 'semester-3-step-assignments',
+    description: 'Weekly classwork and homework questions.',
+    language: 'Java',
+    repo: 'semester-3-step-assignments',
+  },
+  {
+    name: 'qpredictor-mvp',
+    description: 'Question paper prediction app based on previous year papers.',
+    language: 'Python',
+    repo: 'qpredictor-mvp',
+    demo: 'https://qpredictor-mvp.vercel.app',
+  },
+  {
+    name: 'JavaLevelAssignments',
+    description: 'STEP assignments.',
+    language: 'Java',
+    repo: 'JavaLevelAssignments',
+  },
+  {
+    name: 'TicTacToe-Game',
+    description: 'Tic Tac Toe game — STEP assignment.',
+    language: 'Java',
+    repo: 'TicTacToe-Game',
+  },
+  {
+    name: 'HelloApp',
+    description: 'Java learning project evolving from Hello World into a modular console application with command-line arguments, collections, persistence, and Maven.',
+    language: 'Other',
+    repo: 'HelloApp',
+  },
+  {
+    name: 'kanban-task-board',
+    description: 'React Kanban task management application.',
+    language: 'JavaScript',
+    repo: 'kanban-task-board',
+    demo: 'https://kanban-task-board-smoky.vercel.app',
+  },
+  {
+    name: 'NEW-OOPS-BANNER-APP',
+    description: 'STEP assignments.',
+    language: 'Java',
+    repo: 'NEW-OOPS-BANNER-APP',
+  },
+  {
+    name: 'oops-banner-app',
+    description: 'Java OOPS banner app.',
+    language: 'Java',
+    repo: 'oops-banner-app',
+  },
+  {
+    name: 'PROJECT-PERSONAL-WEBSITE',
+    description: 'Niraj Pingale personal portfolio.',
+    language: 'HTML',
+    repo: 'PROJECT-PERSONAL-WEBSITE',
+    demo: 'https://project-personal-website-murex.vercel.app',
+  },
+  {
+    name: 'PROJECT-BASIC-WEBSITE',
+    description: 'Basic website project.',
+    language: 'HTML',
+    repo: 'PROJECT-BASIC-WEBSITE',
+    demo: 'https://qdc-task-pi.vercel.app',
   },
 ]
+
+const projectLanguages = ['All', ...new Set(projects.map(project => project.language))]
 
 const skills = [
   { title: 'Programming', icon: Code2, items: ['Python', 'Java', 'C'] },
@@ -56,24 +199,17 @@ const skills = [
 
 const education = [
   {
-    period: 'CURRENT / VERIFY DATES',
-    title: 'B.Tech — Computer Science & Engineering',
+    period: 'YEAR 2 · SEMESTER 4',
+    title: 'B.Tech in Computer Science & Engineering (Core)',
     place: 'SRM Institute of Science and Technology',
-    detail: 'Add your campus, expected graduation year, relevant coursework and academic highlights.',
+    detail: 'Currently pursuing the core Computer Science and Engineering program.',
     icon: GraduationCap,
   },
   {
-    period: 'CURRENT / VERIFY STATUS',
-    title: 'BS Degree — Online',
-    place: 'Indian Institute of Technology Madras',
-    detail: 'Add your programme name, current level and relevant coursework if this degree is still ongoing.',
-    icon: GraduationCap,
-  },
-  {
-    period: 'ADD DATES',
+    period: 'PUBLICATION UNDER REVIEW',
     title: 'Undergraduate Research Opportunity (UROP)',
     place: 'Research experience',
-    detail: 'Add your faculty guide, research topic, tools, contributions and key outcomes.',
+    detail: 'My research publication is currently under review.',
     icon: FlaskConical,
   },
 ]
@@ -97,9 +233,16 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [sent, setSent] = useState(false)
+  const [projectSearch, setProjectSearch] = useState('')
+  const [projectLanguage, setProjectLanguage] = useState('All')
 
   const nav = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Journey', '#journey'], ['Contact', '#contact']]
   const closeMenu = () => setMenuOpen(false)
+  const visibleProjects = projects.filter(project => {
+    const matchesLanguage = projectLanguage === 'All' || project.language === projectLanguage
+    const searchableText = `${project.name} ${project.description} ${project.language}`.toLowerCase()
+    return matchesLanguage && searchableText.includes(projectSearch.trim().toLowerCase())
+  })
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -110,6 +253,7 @@ function App() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="site-shell">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
@@ -118,10 +262,10 @@ function App() {
           <span className="brand-mark">N<span>.</span></span>
           <span className="brand-name">NIRAJ PINGALE</span>
         </a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
-        <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+        <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>
           {nav.map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
         </nav>
@@ -141,11 +285,11 @@ function App() {
               Building ideas into <em>digital experiences.</em>
             </motion.h2>
             <motion.p className="hero-description" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-              I'm a computer science student and developer interested in software engineering, AI/ML and building technology that solves meaningful problems.
+              I'm a second-year B.Tech CSE (Core) student at SRM Institute of Science and Technology. I enjoy building software projects and exploring web development and AI/ML.
             </motion.p>
             <motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
               <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
-              <a className="button button-ghost" href="/resume.pdf" target="_blank" rel="noreferrer"><Download size={16} /> Resume</a>
+              <a className="button button-ghost" href={`mailto:${profile.email}?subject=${encodeURIComponent('Resume request')}`}><Mail size={16} /> Request resume</a>
             </motion.div>
             <motion.div className="social-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }}>
               <a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub <ArrowUpRight size={13} /></a>
@@ -199,32 +343,39 @@ function App() {
         </section>
 
         <section className="section-wrap projects-section" id="projects">
-          <SectionHeading eyebrow="SELECTED WORK" title={<>Things I've <span className="gradient-text">worked on.</span></>} description="A selection of projects and experiences. Open each repository to explore the implementation and add live demos as they become available." />
-          <div className="projects-list">
-            {projects.map((project, i) => (
-              <motion.article className="project-card" key={project.number} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                <div className={`project-visual visual-${project.visual}`}>
-                  <div className="visual-window">
-                    <div className="window-bar"><i /><i /><i /><span>{project.visual === 'store' ? 'dessert.store' : project.visual === 'code' ? 'OOPSBanner.java' : 'research.notes'}</span></div>
-                    {project.visual === 'store' && <div className="store-preview"><span>THE SWEET<br />SPOT.</span><div className="dessert-shape"><i /></div><small>MADE FOR THE MOMENT</small></div>}
-                    {project.visual === 'code' && <div className="code-preview"><span>public class <b>Banner</b> {'{'}</span><span>&nbsp;&nbsp;void <b>print()</b> {'{'}</span><span>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>"Build. Learn. Repeat."</em></span><span>&nbsp;&nbsp;&nbsp;&nbsp;);</span><span>&nbsp;&nbsp;{'}'}</span><span>{'}'}</span></div>}
-                    {project.visual === 'research' && <div className="research-preview"><div className="research-orb"><BrainCircuit size={43} /></div><span>QUESTION → EXPLORE → DISCOVER</span><small>UNDERGRADUATE RESEARCH</small></div>}
-                  </div>
+          <SectionHeading eyebrow="PROJECT DIRECTORY" title={<>Things I've <span className="gradient-text">built & explored.</span></>} description={`Browse all ${projects.length} public repositories from my GitHub profile. Search by project name, technology, or description.`} />
+          <div className="project-filters">
+            <label>
+              Search projects
+              <input type="search" value={projectSearch} onChange={event => setProjectSearch(event.target.value)} placeholder="Try React, billing, or Java..." />
+            </label>
+            <label>
+              Filter by technology
+              <select value={projectLanguage} onChange={event => setProjectLanguage(event.target.value)}>
+                {projectLanguages.map(language => <option key={language} value={language}>{language === 'All' ? 'All technologies' : language}</option>)}
+              </select>
+            </label>
+            <span className="project-result-count" aria-live="polite">Showing {visibleProjects.length} of {projects.length} projects</span>
+          </div>
+          <div className="repo-grid">
+            {visibleProjects.map(project => (
+              <motion.article className="repo-card" key={project.repo} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                <div className="repo-card-top">
+                  <Github size={19} aria-hidden="true" />
+                  <span>{project.language}</span>
+                  <span className="repo-index">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                 </div>
-                <div className="project-info">
-                  <div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <div className="project-stack">{project.stack.map(s => <span key={s}>{s}</span>)}</div>
-                  <div className="project-links">
-                    {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <Github size={15} /></a>}
-                    {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15} /></a>}
-                    {!project.github && <span className="coming-soon">Details coming soon</span>}
-                  </div>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <div className="repo-actions">
+                  <a href={`https://github.com/NIRAJ0905/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} repository on GitHub`}>Repository <ArrowUpRight size={15} /></a>
+                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`}>Live demo <ExternalLink size={14} /></a>}
                 </div>
               </motion.article>
             ))}
+            {visibleProjects.length === 0 && <p className="no-projects">No projects match those filters. Try another search or choose all technologies.</p>}
           </div>
+          <a className="github-more" href={`${profile.github}?tab=repositories`} target="_blank" rel="noreferrer">Explore all repositories on GitHub <ArrowUpRight size={16} /></a>
         </section>
 
         <section className="section-wrap journey-section" id="journey">
@@ -254,14 +405,15 @@ function App() {
               <h2>Have an idea?<br /><span className="gradient-text">Let's build it.</span></h2>
               <p>I'm always interested in connecting with people who enjoy building, learning and exploring new ideas.</p>
               <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={17} /></a>
-              <div className="contact-socials"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={18} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /></a></div>
+              <div className="contact-socials"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={18} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={18} /></a></div>
             </div>
             <form className="contact-form" onSubmit={handleSubmit}>
-              <label>Your name<input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="How should I address you?" /></label>
-              <label>Your email<input required type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></label>
-              <label>Message<textarea required rows="4" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell me a little about what you have in mind..." /></label>
-              <button className="button button-primary submit-button" type="submit">Send message <Send size={16} /></button>
-              {sent && <span className="form-note">Your email app should open with the message. Update the email address in App.jsx if needed.</span>}
+              <label htmlFor="contact-name">Your name<input id="contact-name" name="name" autoComplete="name" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="How should I address you?" /></label>
+              <label htmlFor="contact-email">Your email<input id="contact-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></label>
+              <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" required rows="4" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell me a little about what you have in mind..." /></label>
+              <button className="button button-primary submit-button" type="submit">Prepare email <Send size={16} /></button>
+              <span className="form-hint">This opens a draft in your email app; the message is not sent until you press Send.</span>
+              {sent && <span className="form-note" role="status">Your message is ready in your email app. If it did not open, email {profile.email} directly.</span>}
             </form>
           </div>
         </section>
@@ -273,6 +425,7 @@ function App() {
         <a className="back-top" href="#home">BACK TO TOP <ArrowUpRight size={14} /></a>
       </footer>
     </div>
+    </MotionConfig>
   )
 }
 

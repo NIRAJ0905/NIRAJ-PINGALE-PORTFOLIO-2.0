@@ -13,6 +13,15 @@ section[id]{scroll-margin-top:35px}.about-section,.skills-section,.projects-sect
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 a:focus-visible,button:focus-visible,.contact-form input:focus-visible,.contact-form textarea:focus-visible,.project-filters input:focus-visible,.project-filters select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .project-filters{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.5fr);align-items:end;gap:14px;margin:0 0 25px}
+.featured-project{margin:0 0 30px;padding:26px;border:1px solid rgba(124,131,255,.3);border-radius:12px;background:linear-gradient(120deg,rgba(20,29,51,.96),rgba(12,18,32,.97))}
+.featured-project-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.featured-project-type,.case-study-label{font:9px var(--mono);letter-spacing:1px;color:#8f9bb1}
+.featured-project h3{margin:19px 0 8px;font-size:30px;font-weight:500;letter-spacing:-.7px}
+.featured-project-intro{max-width:700px;color:#cbd4e7;font-size:14px;line-height:1.75}
+.case-study-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.case-study-grid p{margin:9px 0 0;color:#96a2b8;font-size:12px;line-height:1.8}
+.featured-project-credit{margin:20px 0 0;color:#8794ad;font-size:10px;line-height:1.6}
+.featured-project-actions{margin-top:20px}
 .project-filters label{display:flex;flex-direction:column;gap:8px;color:#b8c3d7;font-size:11px}
 .project-filters input,.project-filters select{width:100%;min-height:43px;border:1px solid rgba(145,160,198,.22);border-radius:7px;background:#0d1424;padding:10px 12px;color:#eef2ff;font:12px 'Space Grotesk',sans-serif}
 .project-filters input::placeholder{color:#8794ad}
@@ -32,4 +41,4 @@ a:focus-visible,button:focus-visible,.contact-form input:focus-visible,.contact-
 .github-more{margin-top:24px}
 .no-projects{grid-column:1/-1;color:#aab5ca;font-size:13px}
 @media(max-width:900px){.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.project-filters{grid-template-columns:1fr}.repo-grid{grid-template-columns:1fr}.repo-card{min-height:0}}
+@media(max-width:640px){.project-filters{grid-template-columns:1fr}.repo-grid,.case-study-grid{grid-template-columns:1fr}.repo-card{min-height:0}.featured-project{padding:20px}}

@@ -23,7 +23,7 @@ const projects = [
   },
   {
     name: 'SatarkCall',
-    description: 'Browser-based hackathon MVP for explainable scam-risk detection, local audio analysis, guardian alert demos, and simulated UPI protection.',
+    description: 'Team hackathon MVP for explainable scam-risk checks, browser audio measurements, guardian-alert previews, and a simulated UPI cooldown.',
     language: 'HTML',
     repo: 'SatarkCall',
     demo: 'https://satarkcall.vercel.app',
@@ -344,6 +344,29 @@ function App() {
 
         <section className="section-wrap projects-section" id="projects">
           <SectionHeading eyebrow="PROJECT DIRECTORY" title={<>Things I've <span className="gradient-text">built & explored.</span></>} description={`Browse all ${projects.length} public repositories from my GitHub profile. Search by project name, technology, or description.`} />
+          <article className="featured-project">
+            <div className="featured-project-heading">
+              <span className="eyebrow"><span className="eyebrow-dot" /> FEATURED TEAM PROJECT</span>
+              <span className="featured-project-type">HACKATHON MVP · BROWSER-BASED</span>
+            </div>
+            <h3>SatarkCall</h3>
+            <p className="featured-project-intro">A standalone prototype exploring how scam-risk signals could be explained to users before they act.</p>
+            <div className="case-study-grid">
+              <div>
+                <span className="case-study-label">WHAT IT DEMONSTRATES</span>
+                <p>Transparent English/basic-Hindi keyword heuristics, browser-side audio measurements, a guardian-alert preview, and an in-app UPI cooldown simulation.</p>
+              </div>
+              <div>
+                <span className="case-study-label">SCOPE & LIMITATIONS</span>
+                <p>It is a hackathon MVP, not a validated AI detector or a real payment blocker. Audio is measured locally; the demo does not send guardian alerts or control banking apps.</p>
+              </div>
+            </div>
+            <p className="featured-project-credit">Built as a team project with Shashwat Kumar. The public project README does not specify individual contributions.</p>
+            <div className="repo-actions featured-project-actions">
+              <a href="https://github.com/NIRAJ0905/SatarkCall" target="_blank" rel="noreferrer">View repository <ArrowUpRight size={15} /></a>
+              <a href="https://satarkcall.vercel.app" target="_blank" rel="noreferrer">Try live demo <ExternalLink size={14} /></a>
+            </div>
+          </article>
           <div className="project-filters">
             <label>
               Search projects

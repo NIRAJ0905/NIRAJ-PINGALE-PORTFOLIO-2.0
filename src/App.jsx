@@ -3,7 +3,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
   Code2, BrainCircuit, Globe2, Terminal, GraduationCap, FlaskConical,
-  Award, Send, ExternalLink, Sparkles, Cpu, Layers3
+  Award, Send, ExternalLink
 } from 'lucide-react'
 
 const profile = {
@@ -282,13 +282,13 @@ function App() {
               Niraj <span>Pingale<span className="hero-period">.</span></span>
             </motion.h1>
             <motion.h2 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.38 }}>
-              Building ideas into <em>digital experiences.</em>
+              I build digital experiences and explore technology that solves <em>real-world problems.</em>
             </motion.h2>
             <motion.p className="hero-description" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-              I'm a second-year B.Tech CSE (Core) student at SRM Institute of Science and Technology. I enjoy building software projects and exploring web development and AI/ML.
+              Second-year B.Tech CSE (Core) student at SRM, building practical web applications and exploring AI/ML through hands-on projects.
             </motion.p>
             <motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
-              <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
+              <a className="button button-primary" href="#projects">Explore projects <ArrowUpRight size={17} /></a>
               <a className="button button-ghost" href={`mailto:${profile.email}?subject=${encodeURIComponent('Resume request')}`}><Mail size={16} /> Request resume</a>
             </motion.div>
             <motion.div className="social-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }}>
@@ -298,17 +298,18 @@ function App() {
             </motion.div>
           </div>
           <motion.div className="hero-art" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.35, duration: 0.9 }}>
-            <div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit orbit-c" />
-            <div className="art-grid" />
-            <div className="core-card">
-              <div className="core-top"><span>PORTFOLIO / 2026</span><Sparkles size={15} /></div>
-              <div className="core-symbol"><span>N</span><i /></div>
-              <div className="core-bottom"><span>DEVELOPER</span><span className="core-line" /><span>INDIA</span></div>
+            <div className="portrait-orbit portrait-orbit-one" aria-hidden="true" />
+            <div className="portrait-orbit portrait-orbit-two" aria-hidden="true" />
+            <div className="portrait-card">
+              <img className="portrait-image" src="/niraj-pingale.jpeg" alt="Portrait of Niraj Pingale" loading="eager" />
+              <div className="portrait-caption">
+                <span>COMPUTER SCIENCE STUDENT</span>
+                <span className="portrait-caption-line" />
+                <span>INDIA</span>
+              </div>
             </div>
-            <div className="float-tag tag-code"><Code2 size={15} /> CODE</div>
-            <div className="float-tag tag-ai"><Cpu size={15} /> AI / ML</div>
-            <div className="float-tag tag-build"><Layers3 size={15} /> BUILD / LEARN</div>
-            <span className="art-coordinate">18°31' N&nbsp; 73°51' E</span>
+            <span className="portrait-tag portrait-tag-code"><Code2 size={15} /> BUILD</span>
+            <span className="portrait-tag portrait-tag-ai"><BrainCircuit size={15} /> AI / ML</span>
           </motion.div>
           <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
         </section>

@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
-  Code2, BrainCircuit, Globe2, Terminal, GraduationCap, FlaskConical,
+  ChevronDown, Code2, BrainCircuit, Globe2, Terminal, GraduationCap, FlaskConical,
   Award, Send, ExternalLink
 } from 'lucide-react'
+import {
+  siPython, siOpenjdk, siC, siHtml5, siCss, siJavascript, siReact, siGit, siGithub,
+} from 'simple-icons'
 
 const profile = {
   name: 'Niraj Pingale',
@@ -191,10 +194,64 @@ const projects = [
 const projectLanguages = ['All', ...new Set(projects.map(project => project.language))]
 
 const skills = [
-  { title: 'Programming', icon: Code2, items: ['Python', 'Java', 'C'] },
-  { title: 'Web Development', icon: Globe2, items: ['HTML', 'CSS', 'JavaScript', 'React'] },
-  { title: 'AI & Machine Learning', icon: BrainCircuit, items: ['AI/ML Fundamentals', 'Python'] },
-  { title: 'Tools & Workflow', icon: Terminal, items: ['Git', 'GitHub', 'VS Code'] },
+  {
+    title: 'Programming foundations',
+    icon: Code2,
+    summary: 'Languages explored through coursework and hands-on projects.',
+    tools: [
+      { name: 'Python', icon: siPython, context: 'Used in a Tkinter management system and a paper-prediction MVP.' },
+      { name: 'Java', icon: siOpenjdk, context: 'Practiced through OOP, console apps, and coursework projects.' },
+      { name: 'C', icon: siC, context: 'Part of my programming foundations and coursework.' },
+    ],
+    projects: [
+      { name: 'Hospital Management System', repo: 'hospital-management-system' },
+      { name: 'Question Paper Predictor', repo: 'qpredictor-mvp' },
+      { name: 'Tic Tac Toe', repo: 'TicTacToe-Game' },
+    ],
+  },
+  {
+    title: 'Web development',
+    icon: Globe2,
+    summary: 'Building responsive interfaces and interactive browser-based projects.',
+    tools: [
+      { name: 'HTML5', icon: siHtml5, context: 'Structure for browser-based applications and project pages.' },
+      { name: 'CSS', icon: siCss, context: 'Styling, responsive layouts, and visual design.' },
+      { name: 'JavaScript', icon: siJavascript, context: 'Interaction and application logic across web projects.' },
+      { name: 'React', icon: siReact, context: 'Component-based interfaces for web applications.' },
+    ],
+    projects: [
+      { name: 'Dessert Storefront', repo: 'dessert-storefront' },
+      { name: 'Chennai Weather', repo: 'Chennai-Weather' },
+      { name: 'QR Studio', repo: 'qr-studio' },
+    ],
+  },
+  {
+    title: 'AI & ML exploration',
+    icon: BrainCircuit,
+    summary: 'Learning core concepts and exploring practical, clearly scoped prototypes.',
+    tools: [
+      { name: 'Python', icon: siPython, context: 'A programming foundation for continued AI/ML learning.' },
+      { name: 'AI/ML fundamentals', context: 'Explored through interactive learning content and a prediction MVP.' },
+    ],
+    projects: [
+      { name: 'AI/ML Interactive Learning Hub', repo: 'AI-ML-Interactive-Learning-Hub' },
+      { name: 'Question Paper Predictor', repo: 'qpredictor-mvp' },
+    ],
+  },
+  {
+    title: 'Tools & workflow',
+    icon: Terminal,
+    summary: 'Tools used while building, managing, and sharing project work.',
+    tools: [
+      { name: 'Git', icon: siGit, context: 'Version control across personal and coursework projects.' },
+      { name: 'GitHub', icon: siGithub, context: 'Hosting repositories and sharing project work.' },
+      { name: 'VS Code', context: 'Editor used for developing this portfolio and other projects.' },
+    ],
+    projects: [
+      { name: 'Portfolio', repo: 'NIRAJ-PINGALE-PORTFOLIO-2.0' },
+      { name: 'Browse all repositories', repo: '', href: 'https://github.com/NIRAJ0905?tab=repositories' },
+    ],
+  },
 ]
 
 const education = [
@@ -315,30 +372,78 @@ function App() {
         </section>
 
         <section className="section-wrap about-section" id="about">
-          <SectionHeading eyebrow="A LITTLE ABOUT ME" title={<>Curious mind.<br /><span className="gradient-text">Builder's mindset.</span></>} />
+          <SectionHeading eyebrow="ABOUT ME" title={<>Curious by nature.<br /><span className="gradient-text">Building with purpose.</span></>} description="A little about what sparked my interest, how I like to work, and what I’m focused on now." />
           <div className="about-grid">
             <div className="about-main">
-              <p className="large-copy">I enjoy understanding how technology works — and using that knowledge to create things that are useful, thoughtful and well-built.</p>
-              <p>My journey in computer science is driven by curiosity and a desire to keep improving. I explore programming, web development and emerging areas like artificial intelligence, while learning through hands-on projects and research.</p>
-              <p>I believe the best way to learn is to build, experiment, collaborate and keep asking better questions.</p>
+              <p className="large-copy">I got interested in software development because I enjoy understanding how technology works and turning ideas into practical solutions.</p>
+              <p>As I explored programming, I became increasingly curious about AI/ML and how intelligent systems can help solve real-world problems. I’m currently a second-year B.Tech CSE (Core) student at SRM Institute of Science and Technology, learning through coursework, research, and hands-on software projects.</p>
+              <p>I learn best by building, experimenting with different approaches, and iterating on what works. I also value collaboration—sharing ideas, learning from others, and creating better solutions together.</p>
             </div>
             <div className="about-aside">
-              <div className="stat-card"><span className="stat-index">01 / MINDSET</span><strong>Learn by<br />building.</strong><span>Turning concepts into practical work.</span></div>
-              <div className="stat-card"><span className="stat-index">02 / INTEREST</span><strong>Tech with<br />purpose.</strong><span>Exploring ideas that can make a difference.</span></div>
+              <div className="about-focus-card">
+                <span className="stat-index">CURRENTLY FOCUSED ON</span>
+                <h3>What I’m working toward</h3>
+                <ul>
+                  <li>Semester 4 B.Tech CSE coursework</li>
+                  <li>Progressing a research publication under review</li>
+                  <li>Building practical web and software projects</li>
+                  <li>Strengthening technical foundations and exploring AI/ML</li>
+                </ul>
+              </div>
+              <div className="about-workstyle-card">
+                <span className="stat-index">HOW I WORK</span>
+                <div><strong>Build</strong><span>Learn through hands-on projects.</span></div>
+                <div><strong>Experiment</strong><span>Try approaches and iterate.</span></div>
+                <div><strong>Collaborate</strong><span>Share ideas and learn together.</span></div>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="section-wrap skills-section" id="skills">
-          <SectionHeading eyebrow="MY TOOLKIT" title={<>Technologies I <span className="gradient-text">work with.</span></>} description="A growing toolkit shaped by coursework, experimentation and projects. This list is intentionally editable — keep it aligned with what you can confidently use." />
+          <SectionHeading eyebrow="INTERACTIVE SKILLS" title={<>Tools I learn and <span className="gradient-text">build with.</span></>} description="Explore a category to see how I’ve used each technology and open the projects that demonstrate it. No arbitrary proficiency scores." />
           <div className="skills-grid">
             {skills.map((group, i) => {
               const Icon = group.icon
-              return <motion.div className="skill-card" key={group.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-                <div className="skill-card-top"><span className="skill-icon"><Icon size={20} /></span><span className="skill-number">0{i + 1}</span></div>
-                <h3>{group.title}</h3>
-                <div className="skill-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div>
-              </motion.div>
+              return <motion.details className="skill-card" key={group.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+                <summary className="skill-card-summary">
+                  <div className="skill-card-top"><span className="skill-icon"><Icon size={20} /></span><span className="skill-number">0{i + 1}</span></div>
+                  <h3>{group.title}</h3>
+                  <p className="skill-summary">{group.summary}</p>
+                  <div className="skill-logo-row" aria-hidden="true">
+                    {group.tools.filter(tool => tool.icon).map(tool => (
+                      <span className="skill-brand" key={tool.name} title={tool.name}>
+                        <svg viewBox="0 0 24 24"><path fill={`#${tool.icon.hex}`} d={tool.icon.path} /></svg>
+                      </span>
+                    ))}
+                    {group.tools.some(tool => !tool.icon) && <span className="skill-text-mark">AI/ML</span>}
+                    {group.tools.some(tool => tool.name === 'VS Code') && <span className="skill-text-mark">VS</span>}
+                  </div>
+                  <span className="skill-expand">Explore skills <ChevronDown size={16} /></span>
+                </summary>
+                <div className="skill-card-details">
+                  <ul className="skill-detail-list">
+                    {group.tools.map(tool => (
+                      <li key={tool.name}>
+                        <span className="skill-detail-brand" aria-hidden="true">
+                          {tool.icon
+                            ? <svg viewBox="0 0 24 24"><path fill={`#${tool.icon.hex}`} d={tool.icon.path} /></svg>
+                            : <span>{tool.name === 'VS Code' ? 'VS' : 'AI'}</span>}
+                        </span>
+                        <span><strong>{tool.name}</strong><small>{tool.context}</small></span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="skill-project-links">
+                    <span>RELATED PROJECTS</span>
+                    {group.projects.map(project => (
+                      <a key={project.repo || project.href} href={project.href || `https://github.com/NIRAJ0905/${project.repo}`} target="_blank" rel="noreferrer">
+                        {project.name} <ArrowUpRight size={13} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </motion.details>
             })}
           </div>
         </section>

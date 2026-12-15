@@ -358,7 +358,7 @@ function App() {
             <div className="portrait-orbit portrait-orbit-one" aria-hidden="true" />
             <div className="portrait-orbit portrait-orbit-two" aria-hidden="true" />
             <div className="portrait-card">
-              <img className="portrait-image" src="/niraj-pingale.jpeg" alt="Portrait of Niraj Pingale" loading="eager" />
+              <img className="portrait-image" src="/niraj-pingale.png" alt="Portrait of Niraj Pingale" loading="eager" />
               <div className="portrait-caption">
                 <span>COMPUTER SCIENCE STUDENT</span>
                 <span className="portrait-caption-line" />

@@ -3,7 +3,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
   ChevronDown, Code2, BrainCircuit, Globe2, Terminal, GraduationCap, FlaskConical,
-  Award, Send, ExternalLink
+  Award, Send, ExternalLink, BriefcaseBusiness
 } from 'lucide-react'
 import {
   siPython, siOpenjdk, siC, siHtml5, siCss, siJavascript, siReact, siGit, siGithub,
@@ -193,6 +193,60 @@ const projects = [
 
 const projectLanguages = ['All', ...new Set(projects.map(project => project.language))]
 
+const showcaseCategories = ['All', 'Web Development', 'AI/ML', 'Research']
+
+const showcaseProjects = [
+  {
+    name: 'SatarkCall',
+    category: 'Web Development',
+    type: 'TEAM HACKATHON MVP',
+    collaboration: 'Team project · Shashwat Kumar',
+    problem: 'People can struggle to recognize suspicious signals in scam conversations, including voice-based scams and UPI-related fraud.',
+    solution: 'A browser-based demonstration of explainable scam-risk checks, audio measurements, a guardian-alert preview, and a simulated UPI cooldown.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Browser audio APIs', 'Local storage'],
+    contribution: 'Frontend development, scam-detection logic, and integration.',
+    learning: 'Building an explainable risk demonstration while clearly distinguishing simulated protections from real-world security capabilities.',
+    repo: 'SatarkCall',
+    demo: 'https://satarkcall.vercel.app',
+  },
+  {
+    name: 'Job Clipper',
+    category: 'Web Development',
+    type: 'CHROME EXTENSION',
+    collaboration: 'Solo project · Full development',
+    problem: 'Managing saved job listings and keeping track of applications across different websites can be cumbersome.',
+    solution: 'A Chrome extension to save job listings and manage applications with a Kanban board, reminders, editing, search, and CSV export.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Chrome APIs'],
+    contribution: 'Full project development, including extracting job details from different websites.',
+    learning: 'Handling job-detail extraction across different sites and bringing the saved information into one workflow.',
+    repo: 'job-clipper',
+  },
+  {
+    name: 'AI/ML Interactive Learning Hub',
+    category: 'AI/ML',
+    type: 'INTERACTIVE LEARNING PROJECT',
+    collaboration: 'Solo project · Full development · BSERC internship project',
+    problem: 'AI and machine learning concepts can be difficult to explore through static learning material alone.',
+    solution: 'An interactive learning platform with educational content, a model explorer, quizzes, progress tracking, and visual simulations.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    contribution: 'Full project development as a practical project during the GenAI internship.',
+    learning: 'Making AI/ML concepts interactive and applying project-based learning to a complete web experience.',
+    repo: 'AI-ML-Interactive-Learning-Hub',
+    demo: 'https://aimlproject-delta.vercel.app/',
+  },
+  {
+    name: 'Undergraduate Research (UROP)',
+    category: 'Research',
+    type: 'UNDERGRADUATE RESEARCH',
+    collaboration: 'Research experience',
+    problem: 'Undergraduate research experience focused on investigation and technical problem-solving.',
+    solution: 'Participating in research and building experience in research methodology and investigation. A related publication is currently under review.',
+    technologies: ['Research methodology', 'Investigation', 'Technical problem-solving'],
+    contribution: 'Participating in the UROP research experience; the research topic and individual outputs are not listed here.',
+    learning: 'Developing research and technical problem-solving experience.',
+  },
+]
+
 const skills = [
   {
     title: 'Programming foundations',
@@ -256,18 +310,36 @@ const skills = [
 
 const education = [
   {
-    period: 'YEAR 2 · SEMESTER 4',
+    period: 'YEAR 2 · SEMESTER 4 · EXPECTED MAY 2029',
     title: 'B.Tech in Computer Science & Engineering (Core)',
     place: 'SRM Institute of Science and Technology',
     detail: 'Currently pursuing the core Computer Science and Engineering program.',
     icon: GraduationCap,
   },
   {
-    period: 'PUBLICATION UNDER REVIEW',
-    title: 'Undergraduate Research Opportunity (UROP)',
-    place: 'Research experience',
-    detail: 'My research publication is currently under review.',
-    icon: FlaskConical,
+    period: 'ONGOING',
+    title: 'BS Degree (Online)',
+    place: 'Indian Institute of Technology Madras',
+    detail: 'Currently enrolled in the online BS degree program.',
+    icon: GraduationCap,
+  },
+]
+
+const researchExperience = {
+  period: 'PUBLICATION UNDER REVIEW',
+  title: 'Undergraduate Research Opportunity Programme (UROP)',
+  place: 'Research',
+  detail: 'Participating in undergraduate research, gaining experience in research methodology, investigation, and technical problem-solving. Publication status: under review.',
+  icon: FlaskConical,
+}
+
+const experience = [
+  {
+    period: 'COMPLETED · 24 OCTOBER – 8 NOVEMBER 2026 · 15 DAYS',
+    title: 'Def-Space AI Tech Intern',
+    place: 'Bharat Space Education Research Centre (BSERC) · Online',
+    detail: 'Explored Generative AI and related technologies through practical, project-based learning. Developed the AI/ML Interactive Learning Hub as an internship project.',
+    icon: BriefcaseBusiness,
   },
 ]
 
@@ -292,9 +364,13 @@ function App() {
   const [sent, setSent] = useState(false)
   const [projectSearch, setProjectSearch] = useState('')
   const [projectLanguage, setProjectLanguage] = useState('All')
+  const [showcaseCategory, setShowcaseCategory] = useState('All')
 
   const nav = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Journey', '#journey'], ['Contact', '#contact']]
   const closeMenu = () => setMenuOpen(false)
+  const visibleShowcaseProjects = showcaseProjects.filter(project => (
+    showcaseCategory === 'All' || project.category === showcaseCategory
+  ))
   const visibleProjects = projects.filter(project => {
     const matchesLanguage = projectLanguage === 'All' || project.language === projectLanguage
     const searchableText = `${project.name} ${project.description} ${project.language}`.toLowerCase()
@@ -449,30 +525,76 @@ function App() {
         </section>
 
         <section className="section-wrap projects-section" id="projects">
-          <SectionHeading eyebrow="PROJECT DIRECTORY" title={<>Things I've <span className="gradient-text">built & explored.</span></>} description={`Browse all ${projects.length} public repositories from my GitHub profile. Search by project name, technology, or description.`} />
-          <article className="featured-project">
-            <div className="featured-project-heading">
-              <span className="eyebrow"><span className="eyebrow-dot" /> FEATURED TEAM PROJECT</span>
-              <span className="featured-project-type">HACKATHON MVP · BROWSER-BASED</span>
-            </div>
-            <h3>SatarkCall</h3>
-            <p className="featured-project-intro">A standalone prototype exploring how scam-risk signals could be explained to users before they act.</p>
-            <div className="case-study-grid">
-              <div>
-                <span className="case-study-label">WHAT IT DEMONSTRATES</span>
-                <p>Transparent English/basic-Hindi keyword heuristics, browser-side audio measurements, a guardian-alert preview, and an in-app UPI cooldown simulation.</p>
-              </div>
-              <div>
-                <span className="case-study-label">SCOPE & LIMITATIONS</span>
-                <p>It is a hackathon MVP, not a validated AI detector or a real payment blocker. Audio is measured locally; the demo does not send guardian alerts or control banking apps.</p>
-              </div>
-            </div>
-            <p className="featured-project-credit">Built as a team project with Shashwat Kumar. The public project README does not specify individual contributions.</p>
-            <div className="repo-actions featured-project-actions">
-              <a href="https://github.com/NIRAJ0905/SatarkCall" target="_blank" rel="noreferrer">View repository <ArrowUpRight size={15} /></a>
-              <a href="https://satarkcall.vercel.app" target="_blank" rel="noreferrer">Try live demo <ExternalLink size={14} /></a>
-            </div>
-          </article>
+          <SectionHeading eyebrow="ADVANCED PROJECT SHOWCASE" title={<>Selected work, <span className="gradient-text">in detail.</span></>} description="Project goals, approaches, contributions, and learnings. Screenshots are marked as pending until real project captures are added." />
+          <div className="showcase-filters" role="group" aria-label="Filter project showcases by category">
+            {showcaseCategories.map(category => (
+              <button
+                className={showcaseCategory === category ? 'showcase-filter active' : 'showcase-filter'}
+                key={category}
+                type="button"
+                aria-pressed={showcaseCategory === category}
+                onClick={() => setShowcaseCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+            <span className="showcase-filter-count" aria-live="polite">
+              Showing {visibleShowcaseProjects.length} {visibleShowcaseProjects.length === 1 ? 'story' : 'stories'}
+            </span>
+          </div>
+          <div className="showcase-grid">
+            {visibleShowcaseProjects.map((project, index) => (
+              <motion.article className="showcase-card" key={project.name} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                <div className="showcase-image-placeholder" role="img" aria-label={`${project.name} screenshot has not been added yet`}>
+                  <span className="showcase-image-index">PROJECT / {String(index + 1).padStart(2, '0')}</span>
+                  <span className="showcase-image-frame" aria-hidden="true">
+                    <span className="showcase-frame-bar"><i /><i /><i /><b>{project.name}</b></span>
+                    <span className="showcase-frame-content">
+                      <Code2 size={26} />
+                      <strong>Project screenshot</strong>
+                      <small>Real screenshot coming soon</small>
+                    </span>
+                  </span>
+                  <span className="showcase-category-label">{project.category}</span>
+                </div>
+                <div className="showcase-content">
+                  <div className="showcase-card-meta">
+                    <span>{project.type}</span>
+                    <span>{project.collaboration}</span>
+                  </div>
+                  <h3>{project.name}</h3>
+                  <div className="showcase-detail">
+                    <h4>Problem</h4>
+                    <p>{project.problem}</p>
+                  </div>
+                  <div className="showcase-detail">
+                    <h4>Solution</h4>
+                    <p>{project.solution}</p>
+                  </div>
+                  <div className="showcase-detail">
+                    <h4>My contribution</h4>
+                    <p>{project.contribution}</p>
+                  </div>
+                  <div className="showcase-detail">
+                    <h4>Challenge & learning</h4>
+                    <p>{project.learning}</p>
+                  </div>
+                  <div className="showcase-tech">
+                    <h4>Technologies / methods</h4>
+                    <div className="project-stack">{project.technologies.map(technology => <span key={technology}>{technology}</span>)}</div>
+                  </div>
+                  <div className="showcase-links">
+                    {project.repo && <a href={`https://github.com/NIRAJ0905/${project.repo}`} target="_blank" rel="noreferrer">GitHub <Github size={15} /></a>}
+                    {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ExternalLink size={14} /></a>}
+                    {!project.repo && <span className="coming-soon">Research topic details not listed</span>}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+          <div className="project-directory-heading">
+            <SectionHeading eyebrow="FULL PROJECT DIRECTORY" title={<>More projects on <span className="gradient-text">GitHub.</span></>} description={`Browse all ${projects.length} public repositories. Search by project name, technology, or description.`} />
+          </div>
           <div className="project-filters">
             <label>
               Search projects
@@ -508,16 +630,34 @@ function App() {
         </section>
 
         <section className="section-wrap journey-section" id="journey">
-          <SectionHeading eyebrow="THE JOURNEY SO FAR" title={<>Learning, exploring <span className="gradient-text">& growing.</span></>} description="Education and experiences that are shaping my perspective as a developer." />
-          <div className="timeline">
-            {education.map((item, i) => {
-              const Icon = item.icon
-              return <motion.div className="timeline-item" key={item.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                <div className="timeline-marker"><Icon size={18} /></div>
-                <div className="timeline-content"><span className="timeline-period">{item.period}</span><h3>{item.title}</h3><h4>{item.place}</h4><p>{item.detail}</p></div>
-                <span className="timeline-index">0{i + 1}</span>
-              </motion.div>
-            })}
+          <SectionHeading eyebrow="EDUCATION & EXPERIENCE" title={<>The path behind <span className="gradient-text">the projects.</span></>} description="My current studies, research, and a practical AI-focused internship." />
+          <div className="journey-columns">
+            <div className="journey-group">
+              <h3 className="journey-group-title"><GraduationCap size={19} /> Education & research</h3>
+              <div className="timeline">
+                {[...education, researchExperience].map((item, i) => {
+                  const Icon = item.icon
+                  return <motion.div className="timeline-item" key={item.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                    <div className="timeline-marker"><Icon size={18} /></div>
+                    <div className="timeline-content"><span className="timeline-period">{item.period}</span><h3>{item.title}</h3><h4>{item.place}</h4><p>{item.detail}</p></div>
+                    <span className="timeline-index">{String(i + 1).padStart(2, '0')}</span>
+                  </motion.div>
+                })}
+              </div>
+            </div>
+            <div className="journey-group" id="experience">
+              <h3 className="journey-group-title"><BriefcaseBusiness size={19} /> Internship experience</h3>
+              <div className="timeline">
+                {experience.map((item, i) => {
+                  const Icon = item.icon
+                  return <motion.div className="timeline-item" key={item.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                    <div className="timeline-marker"><Icon size={18} /></div>
+                    <div className="timeline-content"><span className="timeline-period">{item.period}</span><h3>{item.title}</h3><h4>{item.place}</h4><p>{item.detail}</p></div>
+                    <span className="timeline-index">{String(i + 1).padStart(2, '0')}</span>
+                  </motion.div>
+                })}
+              </div>
+            </div>
           </div>
         </section>
 

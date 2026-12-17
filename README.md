@@ -31,6 +31,10 @@ Update the `profile`, `projects`, `showcaseProjects`, `education`, and `experien
 
 The showcase currently uses clearly labeled screenshot placeholders. Replace them with real project screenshots when available; do not present mockups as screenshots of the live projects.
 
+The portfolio also includes an interactive command navigator, a static snapshot of selected public GitHub repositories (live contribution activity is linked to GitHub), and a “Currently Exploring” section. Its contact form opens an email draft; the Copy email button copies the address when clipboard access is available. There is no backend email delivery.
+
+Certificate PDFs are stored in `public/certificates/`. Replace or remove those files and their entries in `src/App.jsx` if certificate details change. No resume PDF is included yet; the hero currently offers an email request instead of a download.
+
 The contact form opens a prefilled email draft; the visitor must send it from their email app. The hero link currently lets visitors request a resume by email. When a PDF is ready, place it at `public/resume.pdf` and change that link in `src/App.jsx` to `/resume.pdf`.
 
 The page title, search/social preview metadata, and description are in `index.html`. Add an Open Graph image there if you create a portfolio preview graphic.

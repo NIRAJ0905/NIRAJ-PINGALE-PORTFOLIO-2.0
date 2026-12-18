@@ -3,7 +3,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
   ChevronDown, Code2, BrainCircuit, Globe2, Terminal, GraduationCap, FlaskConical,
-  Award, Send, ExternalLink, BriefcaseBusiness, Copy, Check
+  Award, Send, ExternalLink, BriefcaseBusiness, Copy, Check, Download
 } from 'lucide-react'
 import {
   siPython, siOpenjdk, siC, siHtml5, siCss, siJavascript, siReact, siGit, siGithub,
@@ -493,8 +493,7 @@ function App() {
       <div className="ambient ambient-two" />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Niraj Pingale home">
-          <span className="brand-mark">N<span>.</span></span>
-          <span className="brand-name">NIRAJ PINGALE</span>
+          <img className="brand-logo" src="/niraj-pingale-logo.png" alt="Niraj Pingale — Build, Learn, Innovate" />
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -523,7 +522,7 @@ function App() {
             </motion.p>
             <motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
               <a className="button button-primary" href="#projects">Explore projects <ArrowUpRight size={17} /></a>
-              <a className="button button-ghost" href={`mailto:${profile.email}?subject=${encodeURIComponent('Resume request')}`}><Mail size={16} /> Request resume</a>
+              <a className="button button-ghost" href="/resume.pdf" download="Niraj-Pingale-CV.pdf"><Download size={16} /> Download resume</a>
             </motion.div>
             <motion.div className="social-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }}>
               <a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub <ArrowUpRight size={13} /></a>
@@ -869,7 +868,7 @@ function App() {
       </main>
 
       <footer className="footer section-wrap">
-        <a className="brand" href="#home"><span className="brand-mark">N<span>.</span></span><span className="brand-name">NIRAJ PINGALE</span></a>
+        <a className="brand" href="#home" aria-label="Niraj Pingale home"><img className="brand-logo" src="/niraj-pingale-logo.png" alt="Niraj Pingale — Build, Learn, Innovate" /></a>
         <span>Designed & built with curiosity. © {new Date().getFullYear()}</span>
         <a className="back-top" href="#home">BACK TO TOP <ArrowUpRight size={14} /></a>
       </footer>
